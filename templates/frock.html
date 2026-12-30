@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,60 +28,140 @@
         header a {
             color: white;
             text-decoration: none;
+            margin-right: 20px;
         }
 
-        .products {
-            padding: 60px 7%;
+        .page-heading {
             text-align: center;
+            padding: 45px 20px 25px;
         }
 
-        .products h1 {
+        .page-heading h1 {
             font-size: 35px;
             letter-spacing: 3px;
             margin-bottom: 15px;
         }
 
-        .product-container {
+        /* Main layout */
+        .main-layout {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 25px;
-            margin-top: 40px;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 35px;
+            padding: 30px 5%;
+            align-items: start;
         }
 
-        .product-card {
+        /* Filter panel on the left */
+        .filter-panel {
+            grid-column: 1;
             background: white;
-            padding-bottom: 20px;
+            padding: 25px;
+            border: 1px solid #ddd;
         }
 
-        .product-card img {
-            width: 100%;
-            height: 320px;
-            object-fit: cover;
+        .filter-panel h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
         }
 
-        .product-card h3 {
-            margin: 15px;
+        .filter-panel h3 {
+            margin: 20px 0 12px;
+            font-size: 17px;
         }
 
-        .product-card p {
-            margin-bottom: 15px;
-        }
-
-        .product-card a {
-            display: inline-block;
-            background: #14243A;
-            color: white;
-            padding: 12px 25px;
+        .filter-panel a {
+            display: block;
+            color: #45546A;
             text-decoration: none;
+            padding: 9px 0;
+            border-bottom: 1px solid #eee;
         }
 
-        @media(max-width: 768px) {
+        .filter-panel a:hover {
+            color: #14243A;
+            font-weight: bold;
+        }
+
+        /* Products on the right */
+        .product-section {
+            grid-column: 2;
+            min-width: 0;
+        }
+
+        .product-section h2 {
+            margin-bottom: 20px;
+        }
+
+           
+.product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 320px));
+    gap: 30px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+.product-card {
+    background: white;
+    text-align: left;
+    padding-bottom: 20px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.product-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-card h3 {
+    margin: 20px 18px 10px;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.product-card h3 a {
+    color: #14243A;
+    text-decoration: none;
+}
+
+.product-card p {
+    margin: 0 18px 18px;
+    color: #8B7658;
+    font-size: 17px;
+}
+
+.product-card .cart-button {
+    margin-left: 18px;
+    background: #14243A;
+    color: white;
+    padding: 13px 22px;
+    text-decoration: none;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+        /* Tablet */
+        @media(max-width: 900px) {
             .product-container {
-                grid-template-columns: repeat(2, 1fr);
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
 
-        @media(max-width: 500px) {
+        /* Mobile */
+        @media(max-width: 600px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-panel,
+            .product-section {
+                grid-column: 1;
+            }
+
             .product-container {
                 grid-template-columns: 1fr;
             }
@@ -92,42 +173,81 @@
 
 <header>
     <h2>GOWRI FASHION</h2>
-    <a href="/">Home</a> |
-    <a href="/shop/">All Products</a> |
+    <br>
+    <a href="/">Home</a>
+    <a href="/shop/">All Products</a>
     <a href="/cart/">Cart</a>
 </header>
 
-<section class="products">
-
+<section class="page-heading">
     <h1>FROCK COLLECTION</h1>
     <p>Discover beautiful frocks for every occasion.</p>
+</section>
 
-    <div class="product-container">
+<!-- Main layout starts here -->
+<div class="main-layout">
 
-        {% for product in products %}
+    <!-- FILTERS ON THE LEFT -->
+    <aside class="filter-panel">
 
-        <div class="product-card">
+        <h2>FILTERS</h2>
 
-            {% if product.image %}
-                <img src="{{ product.image.url }}" alt="{{ product.name }}">
-            {% endif %}
+        <h3>Category</h3>
+        <a href="/frock/">Frock</a>
+        <a href="/shop/">All Products</a>
+        <a href="/kids/">Kids</a>
 
-            <h3>{{ product.name }}</h3>
-            <p>AED {{ product.price }}</p>
+        <h3>Collections</h3>
+        <a href="/frock/">Frock Collection</a>
 
-            <a href="/add-to-cart/{{ product.id }}/">ADD TO CART</a>
+        <h3>Shopping</h3>
+        <a href="/cart/">My Cart</a>
+        <a href="/shop/">Continue Shopping</a>
+
+    </aside>
+
+    <!-- PRODUCTS ON THE RIGHT -->
+    <section class="product-section">
+
+        <h2>Products For You</h2>
+
+        <div class="product-container">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                {% endif %}
+
+                <h3>
+                    <a href="/product/{{ product.id }}/">
+                        {{ product.name }}
+                    </a>
+                </h3>
+
+                <p>AED {{ product.price }}</p>
+
+                <a class="cart-button"
+                   href="/add-to-cart/{{ product.id }}/">
+                    ADD TO CART
+                </a>
+
+            </div>
+
+            {% empty %}
+
+            <p>No frock products available yet.</p>
+
+            {% endfor %}
 
         </div>
 
-        {% empty %}
+    </section>
 
-        <p>No frock products available yet.</p>
-
-        {% endfor %}
-
-    </div>
-
-</section>
+</div>
+<!-- Main layout ends here -->
 
 </body>
 </html>
