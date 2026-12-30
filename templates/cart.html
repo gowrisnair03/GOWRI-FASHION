@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart | GOWRI FASHION</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F6F8;
+            color: #14243A;
+        }
+
+        header {
+            background: #14243A;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 23px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #C0C7D1;
+        }
+
+        .cart-container {
+            max-width: 1250px;
+            margin: 40px auto;
+            padding: 35px;
+            background: white;
+            border: 1px solid #E0E4EA;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 40px;
+        }
+
+        .cart-content {
+            display: flex;
+            gap: 35px;
+            align-items: flex-start;
+        }
+
+        .cart-items {
+            flex: 2;
+            min-width: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 25px 0;
+            border-bottom: 1px solid #DDE2E9;
+        }
+
+        .cart-item img {
+            width: 150px;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-details h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .item-details p {
+            margin-bottom: 10px;
+            color: #45546A;
+            font-size: 15px;
+        }
+
+        /* Quantity controls */
+
+        .quantity-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .quantity-form label {
+            font-size: 14px;
+        }
+
+        .quantity-btn {
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            font-size: 22px;
+            border-radius: 5px;
+        }
+
+        .quantity-number {
+            min-width: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        button {
+            background: #14243A;
+            color: white;
+            border: none;
+            padding: 10px 17px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #263D5B;
+        }
+
+        /* Delete button */
+
+        .delete-btn {
+            background: white;
+            color: #B42318;
+            border: 1px solid #B42318;
+            padding: 9px 13px;
+            margin-top: 12px;
+            font-size: 18px;
+        }
+
+        .delete-btn:hover {
+            background: #B42318;
+            color: white;
+        }
+
+        /* Order Summary */
+
+        .order-summary {
+            flex: 1;
+            min-width: 250px;
+            background: #F5F6F8;
+            padding: 28px;
+            border-radius: 8px;
+            height: fit-content;
+            margin-top: 20px;
+        }
+
+        .order-summary h2 {
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .summary-total {
+            border-top: 1px solid #C0C7D1;
+            padding-top: 20px;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .continue-btn {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #14243A;
+            border: 1px solid #14243A;
+            padding: 13px;
+            border-radius: 5px;
+            margin-top: 25px;
+            font-size: 15px;
+        }
+
+        .continue-btn:hover {
+            background: #14243A;
+            color: white;
+        }
+
+        /* Empty Cart */
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-cart h2 {
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            color: #45546A;
+            margin-bottom: 25px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            background: #14243A;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+        }
+
+        .checkout-btn {
+    display: block;
+    width: 100%;
+    background: #14243A;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.checkout-btn:hover {
+    background: #263D5B;
+}
+
+        footer {
+            background: #14243A;
+            color: #C0C7D1;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        /* Mobile Responsive */
+
+        @media(max-width: 850px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .cart-container {
+                margin: 20px 12px;
+                padding: 20px 15px;
+            }
+
+            .cart-content {
+                flex-direction: column;
+            }
+
+            .cart-items,
+            .order-summary {
+                width: 100%;
+            }
+
+            .order-summary {
+                min-width: 0;
+            }
+        }
+
+        @media(max-width: 500px) {
+            h1 {
+                font-size: 24px;
+            }
+
+            .cart-item {
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .cart-item img {
+                width: 105px;
+                height: 125px;
+            }
+
+            .item-details h2 {
+                font-size: 16px;
+            }
+
+            .item-details p {
+                font-size: 13px;
+            }
+
+            .quantity-form {
+                gap: 7px;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media(max-width: 350px) {
+            .cart-item {
+                flex-direction: column;
+            }
+
+            .cart-item img {
+                width: 140px;
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GOWRI FASHION</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/shop/">Shop</a>
+        <a href="{% url 'collection' %}">Collection</a>
+        <a href="/cart/">Cart</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/track-order/">Track Order</a>
+        <a href="/login/">Login</a>
+    </nav>
+</header>
+
+<div class="cart-container">
+
+    <h1>My Shopping Cart</h1>
+
+    {% if cart_items %}
+
+    <div class="cart-content">
+
+        <div class="cart-items">
+
+            {% for item in cart_items %}
+
+            <div class="cart-item">
+
+                <img src="{{ item.product.image.url }}"
+                     alt="{{ item.product.name }}">
+
+                <div class="item-details">
+
+                    <h2>{{ item.product.name }}</h2>
+
+                    <p>
+                        Price: AED {{ item.product.price }}
+                    </p>
+
+                    <p>
+                        Subtotal: AED {{ item.subtotal }}
+                    </p>
+
+                    <!-- Quantity Controls -->
+
+                    <div class="quantity-form">
+
+                        <label>Quantity:</label>
+
+                        <form method="POST"
+                              action="{% url 'decrease_cart' item.product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="quantity-btn">
+                                −
+                            </button>
+                        </form>
+
+                        <span class="quantity-number">
+                            {{ item.quantity }}
+                        </span>
+
+                        <form method="POST"
+                              action="{% url 'increase_cart' item.product.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="quantity-btn">
+                                +
+                            </button>
+                        </form>
+
+                    </div>
+
+                    <!-- Delete Product -->
+
+                    <form method="POST"
+                          action="{% url 'remove_from_cart' item.product.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="delete-btn"
+                                title="Delete product">
+                            🗑
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Order Summary -->
+
+        <div class="order-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>AED {{ total }}</span>
+            </div>
+
+            <div class="summary-row summary-total">
+                <span>Total</span>
+                <span>AED {{ total }}</span>
+            </div>
+
+            <a href="/shop/" class="continue-btn">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-cart">
+
+        <h2>Your Cart is Empty</h2>
+
+        <p>Discover our latest fashion collection.</p>
+
+        <a href="/shop/">Continue Shopping</a>
+
+    </div>
+
+    {% endif %}
+
+    <a href="{% url 'checkout' %}" class="checkout-btn">
+    PROCEED TO CHECKOUT
+</a>
+
+</div>
+
+<footer>
+    <p>© 2026 GOWRI FASHION. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

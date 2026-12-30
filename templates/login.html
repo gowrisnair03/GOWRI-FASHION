@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GOWRI FASHION</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5F6F8;
+            color: #14243A;
+        }
+
+        header {
+            background: #14243A;
+            color: white;
+            padding: 20px 6%;
+        }
+
+        .login-container {
+            max-width: 400px;
+            margin: 70px auto;
+            padding: 35px;
+            background: white;
+            border: 1px solid #C0C7D1;
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #14243A;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #45546A;
+        }
+
+        label {
+            display: block;
+            margin-top: 20px;
+            color: #45546A;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            box-sizing: border-box;
+            border: 1px solid #C0C7D1;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #14243A;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #263D5B;
+        }
+
+        .register {
+            text-align: center;
+            margin-top: 20px;
+            color: #45546A;
+        }
+
+        a {
+            color: #14243A;
+        }
+
+        .error {
+            color: #B00020;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        footer {
+            background: #14243A;
+            color: #C0C7D1;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>GOWRI FASHION</h2>
+
+    <a href="/" style="color: white; text-decoration: none;">
+        ← Back to Home
+    </a>
+</header>
+
+    
+
+    <div class="login-container">
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">Login to your account</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <p class="register">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register</a>
+            
+        </p>
+    </div>
+
+    <footer>
+        © 2026 GOWRI FASHION. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

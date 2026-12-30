@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | GOWRI FASHION</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5F6F8;
+            color: #14243A;
+        }
+
+        header {
+            background: #14243A;
+            color: white;
+            padding: 14px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 5px;
+            font-size: 25px;
+        }
+
+        .register-box {
+            width: 90%;
+            max-width: 430px;
+            margin: 30px auto;
+            padding: 25px 30px;
+            background: white;
+            border: 1px solid #C0C7D1;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 5px 0 22px;
+            font-size: 25px;
+        }
+
+        .form-field {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #C0C7D1;
+            border-radius: 5px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #14243A;
+        }
+
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
+            padding-right: 45px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            width: auto;
+            margin: 0;
+            padding: 5px;
+            cursor: pointer;
+            color: #14243A;
+        }
+
+        .toggle-password svg {
+            width: 21px;
+            height: 21px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .eye-off {
+            display: none;
+        }
+
+        button.create-btn {
+            width: 100%;
+            padding: 12px;
+            background: #14243A;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        button.create-btn:hover {
+            background: #263D5B;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 17px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #14243A;
+            font-weight: bold;
+        }
+
+        .field-error {
+            color: red;
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        @media(max-width: 500px) {
+            .register-box {
+                margin: 20px auto;
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>GOWRI FASHION</h1>
+
+ <a href="{% url 'home' %}" style="color:white; text-decoration:none;">
+    ← Back to Home
+</a>
+</header>
+
+<div class="register-box">
+
+    <h2>Create Your Account</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-field">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {% if field.name == 'password1' or field.name == 'password2' %}
+
+                    <div class="password-box">
+                        {{ field }}
+
+                        <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword('{{ field.id_for_label }}', this)"
+                                aria-label="Show password">
+
+                            <svg class="eye-icon" viewBox="0 0 24 24">
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+
+                            <svg class="eye-off" viewBox="0 0 24 24">
+                                <path d="M3 3l18 18"/>
+                                <path d="M10.6 10.6a2 2 0 002.8 2.8"/>
+                                <path d="M9.9 5.2A11 11 0 0112 5c6.5 0 10 7 10 7a14 14 0 01-3.1 3.9"/>
+                                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10 10 0 003.2-.5"/>
+                            </svg>
+
+                        </button>
+                    </div>
+
+                {% else %}
+                    {{ field }}
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+        {% endfor %}
+
+        {% for error in form.non_field_errors %}
+            <p class="field-error">{{ error }}</p>
+        {% endfor %}
+
+        <button type="submit" class="create-btn">
+            Create Account
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="{% url 'login' %}">Login</a>
+        
+    </div>
+
+</div>
+
+<script>
+    function togglePassword(fieldId, button) {
+        const passwordInput = document.getElementById(fieldId);
+        const eyeIcon = button.querySelector('.eye-icon');
+        const eyeOffIcon = button.querySelector('.eye-off');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            eyeIcon.style.display = 'none';
+            eyeOffIcon.style.display = 'block';
+            button.setAttribute('aria-label', 'Hide password');
+        } else {
+            passwordInput.type = 'password';
+            eyeIcon.style.display = 'block';
+            eyeOffIcon.style.display = 'none';
+            button.setAttribute('aria-label', 'Show password');
+        }
+    }
+</script>
+
+</body>
+</html>

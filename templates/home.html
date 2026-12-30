@@ -1,0 +1,1279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOWRI FASHION</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F6F8;
+            color: #14243A;
+        }
+
+        /* HEADER */
+
+        .main-header {
+    background: #14243A;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 35px;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.menu-btn,
+.header-icons button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-icons a {
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+}
+
+.search-box {
+    display: none;
+    padding: 15px;
+    text-align: center;
+    background: #F5F6F8;
+}
+
+.search-box input {
+    padding: 10px;
+    width: 65%;
+    max-width: 400px;
+}
+
+.search-box button {
+    padding: 10px 18px;
+    background: #14243A;
+    color: white;
+    border: none;
+}
+
+.side-menu {
+    display: none;
+    background: #14243A;
+    padding: 15px;
+}
+
+.side-menu a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+}
+
+.category-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 16px 12px;
+    background: white;
+    border-bottom: 1px solid #C0C7D1;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.category-header a {
+    color: #14243A;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.category-header a:hover {
+    color: #8795A8;
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .header-icons {
+        gap: 12px;
+    }
+
+    .category-header {
+        justify-content: flex-start;
+        gap: 22px;
+    }
+}
+
+        .search-box input {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            outline: none;
+            min-width: 0;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            background: #C0C7D1;
+            color: #14243A;
+            border: none;
+            padding: 12px 16px;
+            cursor: pointer;
+        }
+
+        .wishlist {
+            color: white;
+            text-decoration: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    white-space: nowrap;
+}
+
+.header-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.header-links a:hover {
+    color: #C0C7D1;
+}
+
+        nav {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0;
+    border: none;
+    margin-left: auto;
+}
+
+        nav.show {
+            display: flex;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #C0C7D1;
+        }
+
+        /* HERO */
+
+        .hero {
+    min-height: 620px;
+    background:
+        linear-gradient(rgba(20, 36, 58, 0.45), rgba(20, 36, 58, 0.45)),
+        url("/media/products/images_1.jfif") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8%;
+}
+
+        .hero-content {
+    max-width: 800px;
+    text-align: center;
+    margin: auto;
+}
+
+        .hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+    color: white;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+        .hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: white;
+    line-height: 1.7;
+}
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        #mainNav {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #14243A;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 80px 20px 20px;
+    gap: 0;
+    z-index: 9999;
+    transition: left 0.3s ease;
+}
+
+#mainNav.show {
+    left: 0;
+}
+
+#mainNav a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 16px;
+    width: 100%;
+    border-bottom: 1px solid #45546A;
+}
+
+        .shop-button {
+    display: inline-block;
+    background: #14243A;
+    color: white;
+    padding: 16px 40px;
+    text-decoration: none;
+    letter-spacing: 2px;
+    border: 1px solid white;
+    transition: 0.3s;
+}
+
+.shop-button:hover {
+    background: white;
+    color: #14243A;
+}
+
+        .video-button {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: none;
+            background: transparent;
+            color: #14243A;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .play-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #14243A;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            padding-left: 3px;
+        }
+
+        /* VIDEO MODAL */
+
+        .video-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .video-modal.show {
+            display: flex;
+        }
+
+        .video-content {
+            width: 100%;
+            max-width: 800px;
+            background: #111;
+            padding: 15px;
+            position: relative;
+        }
+
+        .video-content video {
+            width: 100%;
+            display: block;
+        }
+
+        .close-video {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            padding: 65px 7%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #45546A;
+            margin-bottom: 35px;
+        }
+
+        .category-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .category-card {
+    background: white;
+    border: none;
+    padding: 0 0 25px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+}
+
+.category-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.category-card h3 {
+    margin: 20px 10px;
+    font-size: 20px;
+    color: #14243A;
+}
+
+    
+.category-card a {
+    display: inline-block;
+    background: #14243A;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.category-card a:hover {
+    background: #45546A;
+}
+
+
+        /* FEATURED PRODUCTS */
+
+            .featured {
+    padding: 70px 7%;
+    background: #F5F6F8;
+    text-align: center;
+}
+
+.featured .section-title {
+    font-size: 32px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+        .product-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+}
+
+
+        .product-card {
+    background: white;
+    border: none;
+    padding-bottom: 20px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+        .product-card h3 {
+    font-size: 18px;
+    margin: 15px;
+    color: #14243A;
+    font-weight: 600;
+}
+
+       .product-card p {
+    margin: 0 15px 15px;
+    color: #45546A;
+    font-size: 16px;
+}
+
+       .product-card a {
+    display: inline-block;
+    margin: 0 15px;
+    background: #14243A;
+    color: white;
+    padding: 11px 22px;
+    text-decoration: none;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.product-card a:hover {
+    background: #45546A;
+}
+
+
+        .no-products {
+            color: #45546A;
+            margin-top: 25px;
+        }
+
+/* CURATED FOR HER AND SHOP BY STYLE */
+
+.curated-section,
+.style-section {
+    padding: 70px 4%;
+    background: #F5F6F8;
+    text-align: center;
+}
+
+.curated-section h2,
+.style-section h2 {
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+    color: #14243A;
+}
+
+.curated-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.curated-card,
+.style-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.curated-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.curated-card h3,
+.style-card h3 {
+    position: absolute;
+    bottom: 25px;
+    left: 0;
+    width: 100%;
+    color: white;
+    font-size: 22px;
+    text-shadow: 1px 1px 5px black;
+}
+
+.style-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.style-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .curated-container {
+        grid-template-columns: 1fr;
+    }
+
+    .style-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+        /* ABOUT */
+
+        .about {
+            padding: 65px 10%;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: 20px auto 0;
+            color: #45546A;
+            line-height: 1.8;
+        }
+
+        
+/* FAQ SECTION */
+
+.faq-section {
+    padding: 65px 0;
+    background: #F5F6F8;
+    color: #14243A;
+}
+
+.faq-section h2 {
+    text-align: center;
+    font-size: 38px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    margin-bottom: 65px;
+}
+
+.faq-item {
+    border-top: 1px solid #D0D0D0;
+}
+
+.faq-item:last-child {
+    border-bottom: 1px solid #D0D0D0;
+}
+
+.faq-item summary {
+    padding: 28px 5%;
+    font-size: 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    float: right;
+    font-size: 24px;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-answer {
+    padding: 0 5% 25px;
+    color: #45546A;
+    line-height: 1.8;
+}
+
+/* SERVICE FEATURES */
+
+.service-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 70px 4%;
+    text-align: center;
+    background: #F5F6F8;
+}
+
+.service-feature .service-icon {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.service-feature h3 {
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.service-feature p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* NEW FOOTER */
+
+footer {
+    background: #FFFFFF;
+    color: #14243A;
+    padding: 60px 4% 30px;
+    text-align: left;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 45px;
+}
+
+.footer-column h3 {
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 35px;
+}
+
+.footer-column a {
+    display: block;
+    color: #68717D;
+    text-decoration: none;
+    font-size: 17px;
+    margin-bottom: 24px;
+}
+
+.footer-column a:hover {
+    color: #14243A;
+}
+
+.footer-column p {
+    color: #68717D;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.newsletter-form input {
+    width: 100%;
+    padding: 20px;
+    border: 1px solid #D5D5D5;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.newsletter-form button {
+    background: #14243A;
+    color: white;
+    padding: 20px 35px;
+    border: none;
+    letter-spacing: 2px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.footer-social {
+    display: flex;
+    gap: 35px;
+    margin-top: 65px;
+}
+
+.footer-social a {
+    color: #68717D;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 70px;
+}
+
+.footer-bottom select {
+    padding: 8px;
+    border: 1px solid #14243A;
+    background: white;
+    color: #14243A;
+}
+
+.footer-bottom p {
+    color: #68717D;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.payment-methods span {
+    border: 1px solid #DDDDDD;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #14243A;
+}
+
+@media (max-width: 768px) {
+    .service-features {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-section h2 {
+        font-size: 30px;
+    }
+
+    .faq-item summary {
+        font-size: 17px;
+    }
+}
+ 
+
+
+        /* FOOTER */
+
+        footer {
+            background: #14243A;
+            color: #C0C7D1;
+            text-align: center;
+            padding: 30px 15px;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+
+        @media (min-width: 1000px) {
+    header {
+        flex-wrap: nowrap;
+    }
+}
+
+        @media (max-width: 1000px) {
+            .product-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                gap: 12px;
+                padding: 15px 4%;
+            }
+
+            .logo {
+                font-size: 18px;
+                letter-spacing: 2px;
+            }
+
+            .search-box {
+                order: 4;
+                flex-basis: 100%;
+                max-width: none;
+            }
+
+            .wishlist {
+                margin-left: auto;
+            }
+
+            .hero {
+                min-height: 450px;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .category-container,
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+<!-- MAIN HEADER -->
+<header class="main-header">
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <a href="/" class="logo">GOWRI FASHION</a>
+
+    <div class="header-icons">
+        <button onclick="toggleSearch()" title="Search">⌕</button>
+        <a href="/wishlist/" title="Wishlist">♡</a>
+        <a href="/login/" title="Login">♙</a>
+        <a href="/cart/" title="Cart">🛒</a>
+    </div>
+
+</header>
+
+<!-- SEARCH BAR -->
+<div id="searchBox" class="search-box">
+    <form action="/shop/" method="GET">
+        <input type="text" name="search" placeholder="Search products...">
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<!-- HAMBURGER MENU -->
+<nav id="sideMenu" class="side-menu">
+    <a href="/">Home</a>
+    <a href="/shop/">Shop</a>
+    <a href="/collection/">Collection</a>
+    <a href="/track-order/">Track Order</a>
+    <a href="/my-orders/">My Orders</a>
+    <a href="/help/">Help</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+</nav>
+
+<!-- SECOND CATEGORY HEADER -->
+<nav class="category-header">
+    <a href="/frock/">FROCK</a>
+    <a href="/shop/?category=nighty">Nighty</a>
+    <a href="/shop/?category=kurti">Kurti</a>
+    <a href="/shop/?category=churidar">Churidar</a>
+    <a href="/shop/?category=blouse">Blouse</a>
+    <a href="/shop/?category=lehenga">Lehenga</a>
+    <a href="/shop/?category=gown">Gown</a>
+    <a href="/shop/?category=jubba">Jubba</a>
+    <a href="/shop/?category=boys_pants">Boys' Pants</a>
+    <a href="/shop/?category=shirts">Shirts</a>
+</nav>
+
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <h1>Discover Your Style</h1>
+
+        <p>
+            Elegant Fashion. Timeless Style.
+            Everyday Confidence.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="/shop/" class="shop-button">
+                SHOP NOW
+            </a>
+
+            <button class="video-button" onclick="openVideo()">
+                <span class="play-icon">▶</span>
+                <span>WATCH VIDEO</span>
+            </button>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- VIDEO WINDOW -->
+
+<div class="video-modal" id="videoModal">
+    <div class="video-content">
+        <button class="close-video" onclick="closeVideo()">×</button>
+
+        <video id="fashionVideo" controls>
+            <source src="/static/videos/fashion.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
+    </div>
+</div>
+
+<!-- CATEGORIES -->
+
+<section class="categories">
+    <h2 class="section-title">Shop By Category</h2>
+
+    <p class="section-description">
+        Find your perfect style for every occasion.
+    </p>
+
+    <div class="category-container">
+
+       <div class="category-card">
+    <img src="/media/products/images_1.jfif" alt="Women's Dresses">
+    <h3>WOMEN'S DRESSES</h3>
+    <a href="/shop/?category=women_dresses">EXPLORE COLLECTION</a>
+</div>
+
+<div class="category-card">
+    <img src="/media/products/images.jfif" alt="Traditional Wear">
+    <h3>TRADITIONAL WEAR</h3>
+    <a href="/shop/?category=traditional">EXPLORE COLLECTION</a>
+</div>
+        
+        <div class="category-card">
+    <img src="/media/products/kid.jfif" alt="Western Wear">
+    <h3>WESTERN WEAR</h3>
+    <a href="/shop/?category=western">EXPLORE COLLECTION</a>
+</div>
+
+
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+
+<section class="featured">
+    <h2 class="section-title">OUR BEST SELLERS</h2>
+
+    <p class="section-description">
+        Explore some of our latest fashion collections.
+    </p>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+
+            <p>AED {{ product.price }}</p>
+
+            <a href="/shop/">View Product</a>
+
+        </div>
+
+        {% empty %}
+
+        <p class="no-products">
+            No products available yet. Add products through the Admin Panel.
+        </p>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+<!-- CURATED FOR HER -->
+
+<section class="curated-section">
+    <h2>CURATED FOR HER</h2>
+
+    <div class="curated-container">
+        <div class="curated-card">
+            <img src="/media/products/images_1.jfif" alt="Everyday Essentials">
+            <h3>EVERYDAY ESSENTIALS</h3>
+        </div>
+
+        <div class="curated-card">
+            <img src="/media/products/images.jfif" alt="Gifts for Her">
+            <h3>GIFTS FOR HER</h3>
+        </div>
+    </div>
+</section>
+
+<!-- SHOP BY STYLE -->
+
+<section class="style-section">
+    <h2>SHOP BY STYLE</h2>
+
+    <div class="style-container">
+        <div class="style-card">
+            <img src="/media/products/images_1.jfif" alt="Traditional">
+            <h3>TRADITIONAL</h3>
+        </div>
+
+        <div class="style-card">
+            <img src="/media/products/images.jfif" alt="Western">
+            <h3>WESTERN</h3>
+        </div>
+
+        <div class="style-card">
+            <img src="/media/products/kid.jfif" alt="Kids">
+            <h3>KIDS</h3>
+        </div>
+
+        <div class="style-card">
+            <img src="/media/products/images_1.jfif" alt="Party Wear">
+            <h3>PARTY WEAR</h3>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+
+<!-- FOOTER -->
+
+
+<!-- FAQ SECTION -->
+
+<section class="faq-section">
+
+    <h2>FAQ</h2>
+
+    <details class="faq-item">
+        <summary>Do you ship overseas?</summary>
+        <div class="faq-answer">
+            Yes! GOWRI FASHION offers worldwide shipping
+            for our customers.
+        </div>
+    </details>
+
+    <details class="faq-item">
+        <summary>How long will it take to get my orders?</summary>
+        <div class="faq-answer">
+            Delivery time depends on your location.
+            You can track your order through our Track Order page.
+        </div>
+    </details>
+
+    <details class="faq-item">
+        <summary>Do you have any question?</summary>
+        <div class="faq-answer">
+            Contact our customer support team through
+            our Contact page. We will be happy to help.
+        </div>
+    </details>
+
+</section>
+
+
+<!-- SERVICE FEATURES -->
+
+<section class="service-features">
+
+    <div class="service-feature">
+        <div class="service-icon">✈</div>
+        <h3>COMPLIMENTARY WORLDWIDE SHIPPING</h3>
+        <p>Offered for all orders.</p>
+    </div>
+
+    <div class="service-feature">
+        <div class="service-icon">♧</div>
+        <h3>AT YOUR SERVICE</h3>
+        <p>
+            We are available from Monday to Friday
+            to answer your questions.
+        </p>
+    </div>
+
+    <div class="service-feature">
+        <div class="service-icon">♢</div>
+        <h3>SECURE PAYMENT</h3>
+        <p>Your payment information is processed securely.</p>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <div class="footer-column">
+            <h3>CLIENT CARE</h3>
+            <a href="/contact/">Contact us</a>
+            <a href="/contact/">Book an Appointment</a>
+            <a href="/about/">Design Studio</a>
+            <a href="/help/">Delivery & Returns</a>
+            <a href="/help/">Warranty Policy</a>
+            <a href="/help/">News</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>OUR COMPANY</h3>
+            <a href="/about/">Our Story</a>
+            <a href="{% url 'collection' %}">Our Collections</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>LEGAL AREA</h3>
+            <a href="/help/">Privacy Policy</a>
+            <a href="/help/">Refund Policy</a>
+            <a href="/help/">Terms of Service</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>NEWSLETTER</h3>
+
+            <p>
+                Sign up to our newsletter to receive
+                exclusive offers.
+            </p>
+
+            <form class="newsletter-form">
+                <input type="email"
+                       placeholder="E-mail"
+                       required>
+
+                <button type="submit">SUBSCRIBE</button>
+            </form>
+        </div>
+
+    </div>
+
+
+    <div class="footer-social">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <select aria-label="Language">
+            <option>ENGLISH</option>
+            <option>ARABIC</option>
+        </select>
+
+        <p>
+            © 2026 GOWRI FASHION. ALL RIGHTS RESERVED.
+        </p>
+
+        <div class="payment-methods">
+            <span>AMEX</span>
+            <span>APPLE PAY</span>
+            <span>VISA</span>
+            <span>DISCOVER</span>
+            <span>G PAY</span>
+            <span>JCB</span>
+            <span>MASTER</span>
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+  
+    function toggleMenu(event) {
+    event.stopPropagation();
+    document.getElementById("mainNav").classList.toggle("show");
+}
+
+document.addEventListener("click", function(event) {
+    const menu = document.getElementById("mainNav");
+    const button = document.querySelector(".menu-btn");
+
+    if (!menu.contains(event.target) && !button.contains(event.target)) {
+        menu.classList.remove("show");
+    }
+});
+    function toggleWishlist(event) {
+        event.preventDefault();
+
+        const heart = document.getElementById("heartIcon");
+
+        heart.textContent = heart.textContent === "♡" ? "♥" : "♡";
+    }
+
+    function openVideo() {
+        document.getElementById("videoModal").classList.add("show");
+    }
+
+    function closeVideo() {
+        const video = document.getElementById("fashionVideo");
+
+        video.pause();
+        document.getElementById("videoModal").classList.remove("show");
+    }
+
+    function toggleSearch() {
+    const search = document.getElementById("searchBox");
+
+    search.style.display =
+        search.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

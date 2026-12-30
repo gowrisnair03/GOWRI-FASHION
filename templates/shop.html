@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | GOWRI FASHION</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F5F6F8;
+            color: #14243A;
+        }
+
+        header {
+            background: #14243A;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 5px 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #C0C7D1;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 30px 10px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px auto 30px;
+            padding: 0 15px;
+        }
+
+        .search-box input {
+            width: 350px;
+            max-width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #C0C7D1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .search-box select {
+            width: 250px;
+            max-width: 100%;
+            padding: 12px;
+            border: 1px solid #C0C7D1;
+            border-radius: 6px;
+            font-size: 15px;
+            background: white;
+        }
+
+        .search-box button {
+            padding: 12px 25px;
+            background: #14243A;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .search-box button:hover {
+            background: #263D5B;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .product {
+            background: white;
+            width: 250px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #C0C7D1;
+            border-radius: 8px;
+        }
+
+        .product img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .product h3 {
+            margin: 12px 0;
+        }
+
+        .product p {
+            line-height: 1.5;
+        }
+
+        .price {
+            color: #14243A;
+            font-weight: bold;
+        }
+
+        .cart-btn {
+            display: inline-block;
+            background: #14243A;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .cart-btn:hover {
+            background: #263D5B;
+        }
+
+        .no-products {
+            text-align: center;
+            width: 100%;
+            padding: 30px;
+        }
+
+        @media(max-width: 600px) {
+            nav {
+                gap: 15px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input,
+            .search-box select,
+            .search-box button {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .product {
+                width: 90%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>GOWRI FASHION</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/shop/">Shop</a>
+        <a href="/collection/">Collection</a>
+        <a href="/cart/">Cart</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+    </nav>
+</header>
+
+<h2>Our Products</h2>
+
+<form method="GET" action="{% url 'shop' %}" class="search-box">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search products..."
+        value="{{ search_query }}"
+    >
+
+    <select name="category">
+        <option value="">All Categories</option>
+
+        {% for value, label in categories %}
+            <option value="{{ value }}"
+                {% if selected_category == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Search</button>
+
+</form>
+
+<div class="products">
+
+    {% for product in products %}
+
+    <div class="product">
+
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.description }}</p>
+
+        <p class="price">AED {{ product.price }}</p>
+
+        <a href="{% url 'add_to_cart' product.id %}" class="cart-btn">
+            Add to Cart
+        </a>
+
+    </div>
+
+    {% empty %}
+
+    <p class="no-products">No matching products found.</p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

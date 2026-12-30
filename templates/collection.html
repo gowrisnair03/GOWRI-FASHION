@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collection | GOWRI FASHION</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F6F8;
+            color: #14243A;
+        }
+
+        header {
+            background: #14243A;
+            color: white;
+            padding: 22px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #C0C7D1;
+        }
+
+        .collection {
+            text-align: center;
+            padding: 90px 7%;
+            background: #E1E5EB;
+            min-height: 500px;
+        }
+
+        .collection h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .collection p {
+            font-size: 18px;
+            color: #45546A;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 45px;
+        }
+
+        .category {
+            background: #14243A;
+            color: white;
+            padding: 45px 30px;
+            width: 260px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        .category h2 {
+            font-size: 21px;
+            margin-bottom: 25px;
+        }
+
+        .category a {
+            display: inline-block;
+            background: #C0C7D1;
+            color: #14243A;
+            padding: 12px 22px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .category a:hover {
+            background: white;
+        }
+
+        footer {
+            background: #14243A;
+            color: #C0C7D1;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media (max-width: 1000px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .collection {
+                padding: 55px 5%;
+            }
+
+            .collection h1 {
+                font-size: 30px;
+            }
+
+            .category {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GOWRI FASHION</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/shop/">Shop</a>
+        <a href="{% url 'collection' %}">Collection</a>
+        <a href="/cart/">Cart</a>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/track-order/">Track Order</a>
+        <a href="/login/">Login</a>
+    </nav>
+</header>
+
+<section class="collection">
+
+    <h1>Our Fashion Collection</h1>
+
+    <p>Explore our latest fashion styles.</p>
+
+    <div class="categories">
+
+        <div class="category">
+            <h2>Women's Dresses</h2>
+            <a href="/shop/">Explore Collection</a>
+        </div>
+
+        <div class="category">
+            <h2>Traditional Wear</h2>
+            <a href="/shop/">Explore Collection</a>
+        </div>
+
+        <div class="category">
+            <h2>Western Wear</h2>
+            <a href="/shop/">Explore Collection</a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 GOWRI FASHION. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

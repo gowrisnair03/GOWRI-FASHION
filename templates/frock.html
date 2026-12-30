@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frock Collection | GOWRI FASHION</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F5F6F8;
+            color: #14243A;
+        }
+
+        header {
+            background: #14243A;
+            color: white;
+            padding: 22px 5%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .products {
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .products h1 {
+            font-size: 35px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background: white;
+            padding-bottom: 20px;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            margin: 15px;
+        }
+
+        .product-card p {
+            margin-bottom: 15px;
+        }
+
+        .product-card a {
+            display: inline-block;
+            background: #14243A;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 768px) {
+            .product-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 500px) {
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>GOWRI FASHION</h2>
+    <a href="/">Home</a> |
+    <a href="/shop/">All Products</a> |
+    <a href="/cart/">Cart</a>
+</header>
+
+<section class="products">
+
+    <h1>FROCK COLLECTION</h1>
+    <p>Discover beautiful frocks for every occasion.</p>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+            <p>AED {{ product.price }}</p>
+
+            <a href="/add-to-cart/{{ product.id }}/">ADD TO CART</a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No frock products available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+</body>
+</html>

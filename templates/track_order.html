@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order | GOWRI FASHION</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+            color: #222;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 70px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #111;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #b8860b;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f8f8;
+            text-align: left;
+        }
+
+        .result p {
+            margin: 12px 0;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+        }
+
+        .progress {
+            display: flex;
+            justify-content: space-between;
+            margin: 35px 0;
+            position: relative;
+        }
+
+        .progress::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: #ddd;
+        }
+
+        .step {
+            position: relative;
+            width: 25%;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 auto 10px;
+            line-height: 32px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .step.completed .circle,
+        .step.active .circle {
+            background: #b8860b;
+        }
+
+        .step span {
+            font-size: 12px;
+            color: #666;
+        }
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                margin: 30px 15px;
+                padding: 20px 12px;
+            }
+
+            .step span {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>GOWRI FASHION</h2>
+    <a href="{% url 'home' %}">Home</a>
+</header>
+
+<div class="container">
+
+    <h1>Track Your Order</h1>
+    <p>Enter your Order ID to check your order status.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input
+            type="number"
+            name="order_id"
+            placeholder="Enter Order ID"
+            min="1"
+            required
+        >
+
+        <button type="submit">Track Order</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if order %}
+        <div class="result">
+            <h3>Order Details</h3>
+
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+            <p><strong>Customer:</strong> {{ order.full_name }}</p>
+            <p><strong>Order Date:</strong> {{ order.order_date|date:"d M Y, h:i A" }}</p>
+            <p><strong>Total Amount:</strong> ₹{{ order.total_amount }}</p>
+            <p><strong>Status:</strong> {{ order.status }}</p>
+
+            {% with status=order.status %}
+            <div class="progress">
+
+                <div class="step {% if status == 'Pending' or status == 'Processing' or status == 'Shipped' or status == 'Delivered' %}completed{% endif %}">
+                    <div class="circle">1</div>
+                    <span>Pending</span>
+                </div>
+
+                <div class="step {% if status == 'Processing' or status == 'Shipped' or status == 'Delivered' %}completed{% endif %}">
+                    <div class="circle">2</div>
+                    <span>Processing</span>
+                </div>
+
+                <div class="step {% if status == 'Shipped' or status == 'Delivered' %}completed{% endif %}">
+                    <div class="circle">3</div>
+                    <span>Shipped</span>
+                </div>
+
+                <div class="step {% if status == 'Delivered' %}completed{% endif %}">
+                    <div class="circle">4</div>
+                    <span>Delivered</span>
+                </div>
+
+            </div>
+            {% endwith %}
+
+            {% if order.status == 'Cancelled' %}
+                <p class="error"><strong>This order has been cancelled.</strong></p>
+            {% endif %}
+
+        </div>
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2026 GOWRI FASHION. All Rights Reserved.
+</footer>
+
+</body>
+</html>
